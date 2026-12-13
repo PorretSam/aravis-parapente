@@ -4,34 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prototype page OT – Vols biplace Aravis Parapente</title>
-<meta name="claude:search" content="Prototype de page de réservation pour un office de tourisme, qui affiche en temps réel les créneaux libres de vols en parapente biplace. On choisit une formule, une date et un créneau, on saisit ses coordonnées et on voit le récapitulatif avant paiement. Style montagne enneigé, bleu glacier et rouge.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Prototype de page de réservation pour un office de tourisme, qui affiche en temps réel les créneaux libres de vols en parapente biplace. On choisit une formule, une date et un créneau, on saisit ses coordonnées et on voit le récapitulatif avant paiement. Photos de vols en montagne, fond clair, accents vert menthe et titres en capitales.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f8fb,#0e1622);--card:light-dark(#fff,#16202e);--ink:light-dark(#122033,#e8eef6);--mut:light-dark(#566579,#9fb0c4);--blue:#1d5fa8;--blue2:light-dark(#e3eefa,#1b2c44);--red:#d6453d;--line:light-dark(#d9e1ea,#2a3a50)}
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f2,#111);--card:light-dark(#fff,#1b1b1b);--ink:light-dark(#151515,#f2f2f2);--mut:light-dark(#5a5a5a,#a8a8a8);--mint:#00e2b4;--mint2:light-dark(#dffaf3,#0f2e28);--red:#151515;--line:light-dark(#e1e1e1,#2e2e2e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Outfit",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Outfit",system-ui,sans-serif;font-weight:800;line-height:1.08;margin:0;text-transform:uppercase}
 button,input,select{font:inherit;font-size:16px}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.proto{background:var(--red);color:#fff;font-size:14px;padding:8px 16px;text-align:center}
-.top{background:var(--blue);color:#fff}
+.proto{background:#151515;color:#fff;font-size:14px;padding:8px 16px;text-align:center}
+.top{background:#fff;color:#151515;border-bottom:1px solid #e1e1e1}
 .top .in{max-width:1100px;margin:auto;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.logo{border:2px dashed #ffffffaa;border-radius:8px;padding:6px 12px;font-size:14px}
-.top nav{display:flex;gap:16px;font-size:15px;opacity:.9;flex-wrap:wrap}
-.hero{background:linear-gradient(90deg,#0d2a4bdd 0%,#0d2a4b88 50%,#0d2a4b11 100%),url(image/parapente-hiver-beauregard.jpg) center 35%/cover;color:#fff;padding:clamp(48px,10vw,120px) 16px}
+.logo{border-radius:8px;padding:6px 12px;font-size:14px}
+.top nav{display:flex;gap:16px;font-size:15px;font-weight:500;flex-wrap:wrap}
+.hero{background:linear-gradient(90deg,#000a 0%,#0005 55%,#0000 100%),url(image/parapente-hiver-beauregard.jpg) center 35%/cover;color:#fff;padding:clamp(48px,10vw,120px) 16px}
 .hero .in{max-width:1100px;margin:auto}
-.hero h1{font-size:clamp(32px,5vw,52px);max-width:14ch}
+.hero h1{font-size:clamp(34px,6vw,60px);max-width:14ch;text-shadow:0 2px 12px #0006}
 .hero p{max-width:46ch;margin:14px 0 0;font-size:17px}
 </style>
 <div class="proto">Prototype proposé par Aravis Parapente à l'Office de Tourisme : charte, logo et paiement définitifs à fournir par l'OT</div>
-<header class="top"><div class="in"><span class="logo"><img src="logo-ot.png" alt="Office de Tourisme" style="height:40px;display:block" onerror="this.replaceWith('Logo de l\'Office de Tourisme')"></span><nav><span>Hébergements</span><span>Activités</span><span>Forfaits</span><span>Infos pratiques</span></nav></div></header>
+<header class="top"><div class="in"><span class="logo"><img src="https://www.laclusaz.com/app/uploads/2022/12/cropped-LACLUSAZ_LOGO_HAUTE_SAVOIE_FRANCE-6-1-768x151.png" alt="La Clusaz – Office de Tourisme" style="height:36px;width:auto;display:block" onerror="this.replaceWith('Logo de l\'Office de Tourisme')"></span><nav><span>Hébergements</span><span>Activités</span><span>Forfaits</span><span>Infos pratiques</span></nav></div></header>
 <section class="hero"><div class="in">
  <h1>Baptême en parapente biplace</h1>
  <p>Envolez-vous avec un moniteur diplômé d'Aravis Parapente au-dessus de La Clusaz. Disponibilités en temps réel, paiement sécurisé à l'Office de Tourisme.</p>
@@ -40,15 +40,15 @@ button,input,select{font:inherit;font-size:16px}
 <style>
 main{max-width:1100px;margin:auto;padding:24px 16px 48px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
 @media(max-width:860px){main{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px}
 .step{margin-bottom:22px}.step h2{font-size:21px;margin-bottom:10px}
-.step h2 span{color:var(--red)}
+.step h2 span{background:var(--mint);color:#151515;padding:0 8px;border-radius:4px;margin-right:4px}
 .note{font-size:14px;color:var(--mut)}
-.formulas{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
-.pick{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px;text-align:left;cursor:pointer;min-height:44px}
+.formulas{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.pick{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:12px;text-align:left;cursor:pointer;min-height:44px}
 .pick b{display:block}
 .fm{padding:0;overflow:hidden}.fm img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;margin-bottom:8px}.fm b,.fm small{padding:0 12px}.fm b:last-child{padding-bottom:12px}.pick small{color:var(--mut)}
-.pick[aria-pressed=true]{border-color:var(--blue);background:var(--blue2)}
+.pick[aria-pressed=true]{border-color:var(--mint);background:var(--mint2);box-shadow:0 0 0 2px var(--mint)}
 .days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
 .days .pick{flex:none;width:78px;text-align:center;scroll-snap-align:start;padding:8px 4px}
 .days .pick:disabled{opacity:.4;cursor:not-allowed}
@@ -58,17 +58,17 @@ main{max-width:1100px;margin:auto;padding:24px 16px 48px;display:grid;grid-templ
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 label{display:block;font-size:14px;font-weight:500;margin-bottom:4px}
 input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
-.today{margin:10px 0 4px;padding:10px 12px;border-left:4px solid var(--red);background:var(--blue2);border-radius:8px;font-weight:500}.today a{color:inherit;font-weight:700;white-space:nowrap}
-.status{font-size:14px;padding:8px 12px;border-radius:10px;background:var(--blue2);margin-bottom:16px}
+.today{margin:10px 0 4px;padding:10px 12px;border-left:4px solid var(--mint);background:var(--mint2);border-radius:8px;font-weight:500}.today a{color:inherit;font-weight:700;white-space:nowrap}
+.status{font-size:14px;padding:8px 12px;border-radius:10px;background:var(--mint2);margin-bottom:16px}
 .status.demo{background:light-dark(#fdecea,#3a1f1f)}
 aside{position:sticky;top:16px}
 aside h2{font-size:21px;margin-bottom:12px}
 .sum div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
-.total{font-size:26px;font-family:"Red Hat Display";font-weight:800;margin:14px 0}
-.pay{width:100%;background:var(--red);color:#fff;border:0;border-radius:12px;padding:14px;font-weight:700;cursor:pointer;min-height:48px}
+.total{font-size:28px;font-weight:800;margin:14px 0}
+.pay{width:100%;background:var(--mint);color:#151515;border:0;border-radius:4px;padding:14px;font-weight:800;text-transform:uppercase;letter-spacing:.02em;cursor:pointer;min-height:48px}
 .pay:disabled{opacity:.45;cursor:not-allowed}
-.err{color:var(--red);font-size:14px;min-height:1em}
-.done{display:none}.done pre{white-space:pre-wrap;font-size:13px;background:var(--blue2);padding:10px;border-radius:10px;overflow-x:auto}
+.err{color:#c62828;font-size:14px;min-height:1em}
+.done{display:none}.done pre{white-space:pre-wrap;font-size:13px;background:var(--mint2);padding:10px;border-radius:10px;overflow-x:auto}
 </style>
 <main>
 <div class="card">
@@ -95,16 +95,16 @@ aside h2{font-size:21px;margin-bottom:12px}
 </aside>
 </main>
 <style>
-.team{background:var(--blue);color:#fff}
+.team{background:#151515;color:#fff}
 .team .in{max-width:1100px;margin:auto;padding:40px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;align-items:center}
-.team img{width:100%;border-radius:14px;display:block;aspect-ratio:4/3;object-fit:cover}
-.team h2{font-size:clamp(26px,4vw,36px);margin-bottom:10px}
+.team img{width:100%;border-radius:24px;display:block;aspect-ratio:4/3;object-fit:cover}
+.team h2{font-size:clamp(26px,4vw,36px);margin-bottom:10px}.team h2 em{font-style:normal;color:var(--mint)}
 .team p{margin:0 0 10px;opacity:.92}
 </style>
 <section class="team"><div class="in">
  <img src="image/sam-julien.jpg" alt="Sam et Julien, moniteurs d'Aravis Parapente, sur le télésiège">
- <div><h2>Vos moniteurs : Sam et Julien</h2><p>Sam Porret et Julien Wirtz vous emmènent en vol biplace au-dessus de La Clusaz et du massif des Aravis.</p><p>Option photo/vidéo pour garder un souvenir de votre vol.</p></div>
- <img src="image/aravis-parapente-bapteme-giettaz-mont-blanc.jpg" alt="Parapente biplace face au Mont-Blanc">
+ <div><h2>Vos moniteurs : <em>Sam et Julien</em></h2><p>Sam Porret et Julien Wirtz vous emmènent en vol biplace au-dessus de La Clusaz et du massif des Aravis.</p><p>Option photo/vidéo pour garder un souvenir de votre vol.</p></div>
+ <img src="image/hiver-aiglon.jpeg" alt="Parapentes au-dessus des pistes enneigées de La Clusaz">
 </div></section>
 
 <script>
