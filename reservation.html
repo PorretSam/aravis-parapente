@@ -585,12 +585,6 @@
       const API_BASE = "https://api.parabooking.app/api/public/aravis";
       const CLIENT_WEEKS_AHEAD = 26; // ~6 mois, pour couvrir toute une saison (utile pour les réservations hiver faites en avance)
 
-      // Notification instantanée (push) à chaque nouvelle demande, en plus de l'appel
-      // API existant. Topic ntfy.sh à ajouter dans l'appli ntfy (iOS/Android) pour
-      // recevoir les notifications — à garder relativement secret (personne d'autre
-      // ne doit pouvoir le deviner et s'y abonner).
-      const NTFY_TOPIC = "aravis-resa-x7k2p9";
-
       // ---------------------------------------------------------------
       // SAISONS ET PÉRIODES
       // ---------------------------------------------------------------
@@ -1245,26 +1239,6 @@
 
           if (!res.ok || !data.success) {
             throw new Error(data.error || "request_failed");
-          }
-
-          // Notification push (ntfy.sh) — best effort, ne bloque jamais l'envoi
-          // de la demande même si la notif échoue (réseau, app pas installée, etc.).
-          try {
-            const whenText = isFlexibleDate
-              ? "date flexible"
-              : dateFormatter.format(new Date(volDate + "T00:00:00")) + (firstRealTime ? " à " + firstRealTime : "");
-            const notifyRes = await fetch("https://ntfy.sh/" + NTFY_TOPIC, {
-              method: "POST",
-              headers: { "Title": "Nouvelle demande de vol" },
-              body: "Aravis - " + name + " (" + phone + ") — " + typeVol + " — " + whenText
-            });
-            if (!notifyRes.ok) {
-              console.warn("ntfy: échec de l'envoi de la notification", notifyRes.status);
-            }
-          } catch (notifyErr) {
-            // silencieux pour l'utilisateur (la demande est déjà envoyée côté API),
-            // mais visible dans la console pour le débogage.
-            console.warn("ntfy: erreur lors de l'envoi de la notification", notifyErr);
           }
 
           const section = document.getElementById("reservation-form");
