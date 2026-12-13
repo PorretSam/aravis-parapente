@@ -4,60 +4,146 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <!-- Consent Mode v2 : tout refusé par défaut, AVANT Google Tag Manager -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("consent", "default", {
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+      analytics_storage: "denied",
+      wait_for_update: 500
+    });
+    gtag("set", "ads_data_redaction", true);
+    try {
+      if (localStorage.getItem("ap-consent") === "granted") {
+        gtag("consent", "update", {
+          ad_storage: "granted",
+          ad_user_data: "granted",
+          ad_personalization: "granted",
+          analytics_storage: "granted"
+        });
+      }
+    } catch (e) {}
+  </script>
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-PCFNSRMR');</script>
+  <!-- End Google Tag Manager -->
+
   <title>Parapente à La Clusaz – Baptêmes en biplace été et hiver | Aravis Parapente</title>
-  <meta name="description" content="Découvrez les baptêmes de parapente à La Clusaz avec Aravis Parapente : vols biplace, bons cadeaux et réservation en ligne.">
+  <meta name="description" content="Baptême de parapente biplace à La Clusaz, été comme hiver : vols de 35 € à 170 €, décollage à pied ou à ski, bons cadeaux. Moniteurs diplômés d'État.">
+
   <meta property="og:type" content="website">
-<meta property="og:locale" content="fr_FR">
-<meta property="og:site_name" content="Aravis Parapente">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Aravis Parapente">
+  <meta property="og:title" content="Parapente à La Clusaz | Aravis Parapente">
+  <meta property="og:description" content="Baptêmes de parapente biplace été et hiver à La Clusaz, de 35 € à 170 €. Bons cadeaux disponibles toute l'année.">
+  <meta property="og:url" content="https://aravis-parapente.com/">
+  <meta property="og:image" content="https://aravis-parapente.com/image/parapente-hiver-beauregard.jpg">
+  <meta name="twitter:card" content="summary_large_image">
 
-<meta property="og:title"
-      content="Parapente à La Clusaz | Aravis Parapente">
-
-<meta property="og:description"
-      content="Découvrez nos baptêmes de parapente biplace, bons cadeaux et réservations à La Clusaz.">
-
-<meta property="og:url"
-      content="https://aravis-parapente.com/">
-
-<meta property="og:image"
-      content="https://aravis-parapente.com/image/aravis-parapente.jpg">
-
-<meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://aravis-parapente.com/">
-  <link
-  rel="alternate"
-  hreflang="fr"
-  href="https://aravis-parapente.com/"
->
+  <link rel="alternate" hreflang="fr" href="https://aravis-parapente.com/">
+  <link rel="alternate" hreflang="en" href="https://aravis-parapente.com/paragliding-la-clusaz.html">
+  <link rel="alternate" hreflang="x-default" href="https://aravis-parapente.com/">
 
-<link
-  rel="alternate"
-  hreflang="en"
-  href="https://aravis-parapente.com/paragliding-la-clusaz.html"
->
-
-<link
-  rel="alternate"
-  hreflang="x-default"
-  href="https://aravis-parapente.com/"
->
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/image/favicon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/image/apple-touch-icon.png">
+
+  <!-- Image de fond chargée en priorité (vitesse d'affichage) -->
+  <link rel="preload" as="image" href="image/parapente-hiver-beauregard.jpg" fetchpriority="high">
   <link rel="stylesheet" href="style.css">
 
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-LS6K6Q3WMB"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() {
-      dataLayer.push(arguments);
+  <style>
+    /* Fond d'accueil : vol de Beauregard en hiver (remplace celui de style.css) */
+    .site-header.accueil {
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.30), rgba(0, 0, 0, 0.45)),
+        url("image/parapente-hiver-beauregard.jpg");
+      background-size: cover;
+      background-position: center;
     }
-    gtag("js", new Date());
-    gtag("config", "G-LS6K6Q3WMB");
-  </script>
 
-  <!-- Données structurées SEO -->
+    /* Grilles de tarifs */
+    .tarifs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .tarif-card {
+      display: block;
+      padding: 1rem 1.1rem;
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      color: inherit;
+      text-decoration: none;
+    }
+    .tarif-card strong { display: block; font-size: 1.05rem; }
+    .tarif-card .prix { font-size: 1.4rem; font-weight: 700; color: #005a9c; }
+    .tarif-card small { display: block; margin-top: 0.3rem; opacity: 0.85; }
+
+    .noel-box {
+      margin-top: 1.5rem;
+      padding: 1.25rem;
+      border-radius: 10px;
+      background: #eef5fb;
+      text-align: center;
+    }
+
+    /* Pied de page */
+    .footer-links a { margin: 0 0.4rem; }
+    .linklike {
+      background: none;
+      border: 0;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Bannière cookies */
+    .cookie-banner {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: 80px;
+      z-index: 1000;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 1rem 1.1rem;
+      border-radius: 12px;
+      background: #fff;
+      color: #222;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+      font-size: 0.95rem;
+    }
+    .cookie-banner[hidden] { display: none; }
+    .cookie-banner p { margin: 0 0 0.8rem; }
+    .cookie-actions { display: flex; gap: 0.6rem; }
+    .cookie-actions button {
+      flex: 1;
+      padding: 0.65rem;
+      border-radius: 8px;
+      border: 1px solid #005a9c;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cookie-refuse { background: #fff; color: #005a9c; }
+    .cookie-accept { background: #005a9c; color: #fff; }
+  </style>
+
+  <!-- Données structurées SEO : entreprise -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -66,13 +152,15 @@
     "name": "Aravis Parapente",
     "url": "https://aravis-parapente.com/",
     "logo": "https://aravis-parapente.com/image/logo-aravis.jpg",
-    "image": "https://aravis-parapente.com/image/aravis-parapente.jpg",
-    "description": "Aravis Parapente propose des baptêmes de parapente biplace à La Clusaz et dans le massif des Aravis avec des moniteurs diplômés.",
+    "image": [
+      "https://aravis-parapente.com/image/parapente-hiver-beauregard.jpg",
+      "https://aravis-parapente.com/image/aravis-parapente.jpg"
+    ],
+    "description": "Aravis Parapente propose des baptêmes de parapente biplace été et hiver à La Clusaz et dans le massif des Aravis, avec des moniteurs diplômés d'État.",
     "telephone": "+33688070472",
-    "priceRange": "€€",
+    "priceRange": "35 € - 170 €",
     "address": {
       "@type": "PostalAddress",
-      "name": "S'Pub / Pizza Roma - Aravis Parapente",
       "streetAddress": "91 Chemin de la Croix",
       "addressLocality": "La Clusaz",
       "postalCode": "74220",
@@ -80,16 +168,20 @@
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": 45.905,
-      "longitude": 6.424
+      "latitude": 45.903643557618786,
+      "longitude": 6.42416230157471
     },
+    "hasMap": "https://www.google.com/maps/search/?api=1&query=Aravis%20Parapente%20Clusaz%20Vol%20biplace&query_place_id=ChIJJc71GK7xi0cRW6SX28srXDI",
     "areaServed": [
-      "La Clusaz",
-      "La Giettaz",
-      "Massif des Aravis",
-      "Haute-Savoie",
-      "Savoie"
+      { "@type": "Place", "name": "La Clusaz" },
+      { "@type": "Place", "name": "La Giettaz" },
+      { "@type": "Place", "name": "Le Grand-Bornand" },
+      { "@type": "Place", "name": "Manigod" },
+      { "@type": "Place", "name": "Massif des Aravis" }
     ],
+    "hasOfferCatalog": {
+      "@id": "https://aravis-parapente.com/bapteme-parapente-la-clusaz.html#offercatalog"
+    },
     "contactPoint": [
       {
         "@type": "ContactPoint",
@@ -112,18 +204,67 @@
     ]
   }
   </script>
+
+  <!-- Données structurées SEO : FAQ (doit correspondre au texte visible) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Peut-on avoir le vertige en parapente ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Le vertige est généralement lié au contact visuel avec le sol depuis un point fixe. En parapente, cette sensation est habituellement absente." }
+      },
+      {
+        "@type": "Question",
+        "name": "À partir de quel âge peut-on voler en parapente ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Les enfants peuvent voler à partir d'environ 20 kg, selon leur motivation et les conditions météorologiques." }
+      },
+      {
+        "@type": "Question",
+        "name": "Y a-t-il un poids maximum ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Cela dépend de la formule : le vol Performance est accessible de 35 à 110 kg et le vol Prestige de 35 à 100 kg. Pour les autres vols, contactez-nous en indiquant votre poids." }
+      },
+      {
+        "@type": "Question",
+        "name": "Faut-il savoir skier pour voler en hiver ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Non pour le vol de Beauregard, accessible à pied, à ski ou en snowboard, même pour un skieur débutant. Le vol L'Aiglon se fait au départ à ski avec un forfait, le Crêt du Loup demande un niveau piste rouge et l'Aiguille un bon niveau en hors-piste." }
+      },
+      {
+        "@type": "Question",
+        "name": "Combien dure un baptême de parapente ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Selon la formule, le vol dure de quelques minutes à environ une heure. Prévoyez entre une heure et une heure trente sur place." }
+      },
+      {
+        "@type": "Question",
+        "name": "Comment faut-il s'habiller pour un vol en parapente ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Prévoyez une tenue de sport, une veste adaptée à la saison et des chaussures fermées. En hiver, ajoutez des gants et des lunettes de soleil ou un masque de ski." }
+      },
+      {
+        "@type": "Question",
+        "name": "Que se passe-t-il en cas de mauvais temps ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Lorsque les conditions ne permettent pas de voler en sécurité, le vol est reporté ou annulé." }
+      },
+      {
+        "@type": "Question",
+        "name": "Comment offrir un baptême de parapente ?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Les bons cadeaux sont disponibles toute l'année. Vous pouvez les commander directement auprès de nous ou en ligne via Cap Cadeau, avec paiement par carte et réception immédiate du bon, que vous pouvez envoyer directement à la personne de votre choix." }
+      }
+    ]
+  }
+  </script>
 </head>
 
 <body id="top">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PCFNSRMR"
+  height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
 
   <header class="site-header accueil">
     <nav class="site-nav" aria-label="Navigation principale">
-      <button
-        class="menu-toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="menu-principal"
-      >
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
         <span class="menu-icon" aria-hidden="true"></span>
         <span>Menu</span>
       </button>
@@ -136,21 +277,20 @@
         <a href="reservation.html" class="nav-btn">Réservation</a>
         <a href="blog.html" class="nav-btn">Blog</a>
         <a href="/jeu/" class="nav-btn">Jeu 3D Aravis Parapente</a>
-        <a
-  href="/paragliding-la-clusaz.html"
-  class="nav-btn"
-  lang="en"
->
-  English
-</a>
+        <a href="/paragliding-la-clusaz.html" class="nav-btn" lang="en">English</a>
       </div>
     </nav>
 
     <div class="header-content">
       <div class="header-box">
         <h1>Parapente à La Clusaz : vols biplace été et hiver</h1>
-        <p>Survolez La Clusaz et le massif des Aravis à proximité de Saint jean de Sixt, le Grand Bornand, Manigod, Annecy, la Giettaz, accompagné par un moniteur diplômé. Aravis Parapente propose des baptêmes en parapente biplace pour tous les niveaux, de 35€ à 170€, vols possibles été comme en hiver, ainsi que demi-journées découverte et des bons cadeaux.
-</p>
+        <p>
+          Survolez La Clusaz et le massif des Aravis, à proximité de Saint-Jean-de-Sixt,
+          du Grand-Bornand, de Manigod, d'Annecy et de La Giettaz, accompagné par un
+          moniteur diplômé d'État. Aravis Parapente propose des baptêmes en parapente
+          biplace pour tous les niveaux, de 35 € à 170 €, été comme hiver, ainsi que
+          des demi-journées découverte et des bons cadeaux.
+        </p>
         <a href="reservation.html" class="hero-btn">Réserver un vol</a>
       </div>
     </div>
@@ -158,9 +298,88 @@
 
   <main class="content">
 
+    <!-- HIVER : saison en cours -->
+    <section id="hiver" class="content-section">
+      <h2>Cet hiver : parapente à La Clusaz à pied ou à ski</h2>
+      <p>
+        En hiver, décollez des sommets enneigés de La Clusaz et atterrissez au cœur de
+        la station. Choisissez votre vol selon votre niveau de ski :
+      </p>
+
+      <div class="tarifs-grid">
+        <a class="tarif-card" href="vol-aiglon-hiver-parapente-la-clusaz.html">
+          <strong>L'Aiglon</strong>
+          <span class="prix">35 €</span>
+          <small>Décollage à ski, 100 m de dénivelé, vidéo incluse. Forfait de ski obligatoire.</small>
+        </a>
+        <a class="tarif-card" href="vol-beauregard-hiver-parapente-la-clusaz.html">
+          <strong>Beauregard</strong>
+          <span class="prix">70 €</span>
+          <small>5 à 10 min. À pied, à ski ou en snowboard, skieur débutant bienvenu.</small>
+        </a>
+        <a class="tarif-card" href="bapteme-parapente-la-clusaz.html">
+          <strong>Laquais</strong>
+          <span class="prix">70 €</span>
+          <small>Décollage au sommet du téléski du Grand Laquais, environ 300 m de dénivelé.</small>
+        </a>
+        <a class="tarif-card" href="vol-loup-hiver-parapente-la-clusaz.html">
+          <strong>Crêt du Loup</strong>
+          <span class="prix">90 €</span>
+          <small>Environ 10 min, 700 m de dénivelé. Niveau piste rouge.</small>
+        </a>
+        <a class="tarif-card" href="vol-aiguille-hiver-parapente-la-clusaz.html">
+          <strong>Aiguille</strong>
+          <span class="prix">160 €</span>
+          <small>Environ 15 min, 1 200 m de dénivelé. À l'aise en hors-piste.</small>
+        </a>
+      </div>
+
+      <div class="noel-box">
+        <h3>Un bon cadeau parapente pour Noël</h3>
+        <p>
+          Offrez un vol d'hiver ou d'été : paiement en ligne sécurisé et réception
+          immédiate du bon, à envoyer directement à la personne de votre choix.
+        </p>
+        <a href="https://www.capcadeau.com/aravisparapente" class="hero-btn" target="_blank" rel="noopener noreferrer">Offrir un vol</a>
+        <p style="margin-top:0.75rem;">
+          <a href="bapteme-parapente-la-clusaz.html">Voir toutes les formules et les bons cadeaux</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ÉTÉ -->
+    <section id="ete" class="content-section">
+      <h2>Les vols d'été au-dessus des Aravis</h2>
+      <div class="tarifs-grid">
+        <a class="tarif-card" href="vol-decouverte-parapente-la-clusaz.html">
+          <strong>Découverte</strong>
+          <span class="prix">65 €</span>
+          <small>5 à 6 min, tout en douceur. Idéal pour les plus jeunes.</small>
+        </a>
+        <a class="tarif-card" href="vol-plaisir-parapente-la-clusaz.html">
+          <strong>Plaisir</strong>
+          <span class="prix">90 €</span>
+          <small>Environ 15 min, plus d'altitude et une vue panoramique.</small>
+        </a>
+        <a class="tarif-card" href="vol-performance-parapente-la-clusaz.html">
+          <strong>Performance</strong>
+          <span class="prix">130 €</span>
+          <small>Environ 30 min en thermique, printemps et été, 35 à 110 kg.</small>
+        </a>
+        <a class="tarif-card" href="vol-prestige-parapente-la-clusaz.html">
+          <strong>Prestige</strong>
+          <span class="prix">170 €</span>
+          <small>Environ 1 h de vol, juillet et août, 35 à 100 kg.</small>
+        </a>
+      </div>
+      <p style="margin-top:1rem;">
+        Options : photos et vidéo 25 €, option sensation 15 €.
+      </p>
+    </section>
+
     <img
       src="image/flyer2025.png"
-      alt="Flyer Aravis Parapente présentant les vols biplace"
+      alt="Flyer Aravis Parapente avec les tarifs des vols biplace été et hiver à La Clusaz"
       class="fullwidth-image"
       loading="lazy"
     >
@@ -168,7 +387,7 @@
     <section class="content-section">
       <h2>Bienvenue chez Aravis Parapente</h2>
       <p>
-        Envie d’un <strong>baptême de l’air en parapente à La Clusaz</strong> ?
+        Envie d'un <strong>baptême de l'air en parapente à La Clusaz</strong> ?
         Aravis Parapente vous propose des vols biplace au cœur des montagnes des
         Aravis, entre sensations fortes et paysages exceptionnels.
       </p>
@@ -182,12 +401,12 @@
       <h2>Pourquoi choisir Aravis Parapente ?</h2>
       <p>
         Depuis La Clusaz, nous proposons des baptêmes de parapente accessibles
-        aux débutants. Vous volez avec un moniteur diplômé d’État, dans des
+        aux débutants. Vous volez avec un moniteur diplômé d'État, dans des
         conditions de sécurité optimales.
       </p>
       <p>
         Plusieurs formules sont disponibles, du premier vol tout en douceur à
-        l’expérience plus sportive. Les décollages offrent une vue exceptionnelle
+        l'expérience plus sportive. Les décollages offrent une vue exceptionnelle
         sur La Clusaz, Le Grand-Bornand, la chaîne des Aravis et le Mont-Blanc.
       </p>
       <p>
@@ -199,13 +418,13 @@
     <section class="content-section">
       <h2>Une expérience inoubliable dans les Aravis</h2>
       <p>
-        Le parapente est l’une des plus belles activités à découvrir pendant vos
+        Le parapente est l'une des plus belles activités à découvrir pendant vos
         vacances en Haute-Savoie. En quelques pas, vous décollez en douceur pour
         admirer les montagnes depuis le ciel.
       </p>
       <p>
         Nous accueillons les visiteurs séjournant à La Clusaz, au Grand-Bornand,
-        à Manigod, à Thônes, à La Giettaz ou autour du lac d’Annecy.
+        à Manigod, à Thônes, à La Giettaz ou autour du lac d'Annecy.
       </p>
     </section>
 
@@ -217,7 +436,6 @@
           <strong>Sam Porret</strong>
           <span>06 88 07 04 72</span>
         </a>
-
         <a href="tel:+33682958542" class="contact-card">
           <strong>Julien Wirtz</strong>
           <span>06 82 95 85 42</span>
@@ -243,8 +461,27 @@
       <details>
         <summary>À partir de quel âge peut-on voler ?</summary>
         <p>
-          Les enfants peuvent voler à partir d’environ 20 kg, selon leur
+          Les enfants peuvent voler à partir d'environ 20 kg, selon leur
           motivation et les conditions météorologiques.
+        </p>
+      </details>
+
+      <details>
+        <summary>Y a-t-il un poids maximum ?</summary>
+        <p>
+          Cela dépend de la formule : le vol Performance est accessible de 35 à
+          110 kg et le vol Prestige de 35 à 100 kg. Pour les autres vols,
+          contactez-nous en indiquant votre poids.
+        </p>
+      </details>
+
+      <details>
+        <summary>Faut-il savoir skier pour voler en hiver ?</summary>
+        <p>
+          Non pour le vol de Beauregard, accessible à pied, à ski ou en snowboard,
+          même pour un skieur débutant. Le vol L'Aiglon se fait au départ à ski
+          avec un forfait, le Crêt du Loup demande un niveau piste rouge et
+          l'Aiguille un bon niveau en hors-piste.
         </p>
       </details>
 
@@ -257,10 +494,11 @@
       </details>
 
       <details>
-        <summary>Comment faut-il s’habiller ?</summary>
+        <summary>Comment faut-il s'habiller ?</summary>
         <p>
           Prévoyez une tenue de sport, une veste adaptée à la saison et des
-          chaussures fermées.
+          chaussures fermées. En hiver, ajoutez des gants et des lunettes de
+          soleil ou un masque de ski.
         </p>
       </details>
 
@@ -273,96 +511,66 @@
       </details>
 
       <details>
-  <summary>Puis-je offrir un vol ?</summary>
-  <p>
-    Oui, vous pouvez offrir un baptême de parapente grâce à nos bons cadeaux,
-    disponibles toute l’année.
-    <a href="bapteme-parapente-la-clusaz.html">
-      Découvrir les bons cadeaux
-    </a>
-  </p>
-</details>
-      
-</section>
-    
-      <section id="partenaires" class="content-section partners-section">
-  <h2>Nos partenaires et liens utiles</h2>
+        <summary>Comment offrir un vol ?</summary>
+        <p>
+          Les bons cadeaux sont disponibles toute l'année. Vous pouvez les
+          commander directement auprès de nous ou en ligne via Cap Cadeau, avec
+          paiement par carte et réception immédiate du bon, que vous pouvez
+          envoyer directement à la personne de votre choix.
+          <a href="bapteme-parapente-la-clusaz.html">Découvrir les bons cadeaux</a>
+        </p>
+      </details>
+    </section>
 
-  <ul>
-    <li>
+    <section id="partenaires" class="content-section partners-section">
+      <h2>Nos partenaires et liens utiles</h2>
+      <ul>
+        <li><a href="https://www.laclusaz.com/" target="_blank" rel="noopener noreferrer">Office de tourisme de La Clusaz</a></li>
+        <li><a href="https://www.spub-laclusaz.com/" target="_blank" rel="noopener noreferrer">S'Pub Pizza Roma</a></li>
+        <li><a href="https://federation.ffvl.fr/" target="_blank" rel="noopener noreferrer">Fédération Française de Vol Libre</a></li>
+      </ul>
+    </section>
+
+    <section class="avis-image-section">
+      <h2>Ils ont volé avec nous</h2>
+
       <a
-        href="https://www.laclusaz.com/"
+        href="https://www.google.com/maps/search/?api=1&amp;query=Aravis%20Parapente%20Clusaz%20Vol%20biplace&amp;query_place_id=ChIJJc71GK7xi0cRW6SX28srXDI"
         target="_blank"
         rel="noopener noreferrer"
+        class="avis-image-link"
+        aria-label="Voir les avis Google d'Aravis Parapente à La Clusaz"
       >
-        Office de tourisme de La Clusaz
+        <img
+          src="image/avis-google-aravis.png"
+          alt="Avis des clients d'Aravis Parapente à La Clusaz"
+          class="avis-image"
+          width="1491"
+          height="1055"
+          loading="lazy"
+        >
       </a>
-    </li>
 
-    <li>
+      <p class="avis-google-text">⭐ <strong>Plus de 300 avis Google</strong></p>
+
       <a
-        href="https://www.spub-laclusaz.com/"
+        href="https://www.google.com/maps/search/?api=1&amp;query=Aravis%20Parapente%20Clusaz%20Vol%20biplace&amp;query_place_id=ChIJJc71GK7xi0cRW6SX28srXDI"
         target="_blank"
         rel="noopener noreferrer"
+        class="avis-google-button"
       >
-        S'Pub Pizza Roma
+        Voir tous nos avis Google
       </a>
-    </li>
+    </section>
 
-    <li>
-      <a
-        href="https://federation.ffvl.fr/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Fédération Française de Vol Libre
-      </a>
-    </li>
-
-    
-  </ul>
-</section>
-
-<section class="avis-image-section">
-  <h2>Ils ont volé avec nous</h2>
-
-  <a
-    href="https://www.google.com/maps/search/?api=1&amp;query=Aravis%20Parapente%20Clusaz%20Vol%20biplace&amp;query_place_id=ChIJJc71GK7xi0cRW6SX28srXDI"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="avis-image-link"
-    aria-label="Voir les avis Google d’Aravis Parapente à La Clusaz"
-  >
-    <img
-      src="image/avis-google-aravis.png"
-      alt="Avis des clients d’Aravis Parapente à La Clusaz"
-      class="avis-image"
-      width="1491"
-      height="1055"
-      loading="lazy"
-    >
-  </a>
-
-  <p class="avis-google-text">
-    ⭐ <strong>Plus de 300 avis Google</strong>
-  </p>
-
-  <a
-    href="https://www.google.com/maps/search/?api=1&amp;query=Aravis%20Parapente%20Clusaz%20Vol%20biplace&amp;query_place_id=ChIJJc71GK7xi0cRW6SX28srXDI"
-    target="_blank"
-    rel="noopener noreferrer"
-    class="avis-google-button"
-  >
-    Voir tous nos avis Google
-  </a>
-</section>
-    
   </main>
 
   <section class="section-localisation" aria-labelledby="localisation-title">
     <div class="section-inner">
       <h2 id="localisation-title">Nous trouver à La Clusaz</h2>
-
+      <p style="text-align:center;">
+        Point de rendez-vous : S'Pub / Pizza Roma, 91 chemin de la Croix, 74220 La Clusaz
+      </p>
       <div class="map-container">
         <iframe
           title="Localisation d'Aravis Parapente à La Clusaz"
@@ -376,13 +584,27 @@
   </section>
 
   <footer class="site-footer">
-    <p>© Aravis Parapente — La Clusaz</p>
+    <p><strong>Aravis Parapente</strong> — 91 chemin de la Croix, 74220 La Clusaz — 06 88 07 04 72</p>
+    <p class="footer-links">
+      <a href="bapteme-parapente-la-clusaz.html">Vols et bons cadeaux</a>
+      <a href="ecole-parapente-la-clusaz.html">École</a>
+      <a href="galerie.html">Galerie</a>
+      <a href="blog.html">Blog</a>
+      <a href="reservation.html">Réservation</a>
+      <a href="/paragliding-la-clusaz.html" lang="en">English</a>
+    </p>
+    <p class="footer-links">
+      <a href="boncadeau/condition-generales-de-ventes-01052022.pdf" target="_blank" rel="noopener noreferrer">CGV (PDF)</a>
+      <!-- À activer quand les pages existent :
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="confidentialite.html">Confidentialité</a>
+      -->
+      <button type="button" class="linklike" id="cookie-settings">Gérer les cookies</button>
+    </p>
     <p>
-      <a href="#top">Retour en haut</a>
-      ·
-      <a href="https://www.instagram.com/aravisparapente" target="_blank" rel="noopener noreferrer">
-        Instagram
-      </a>
+      © Aravis Parapente — La Clusaz ·
+      <a href="#top">Retour en haut</a> ·
+      <a href="https://www.instagram.com/aravisparapente" target="_blank" rel="noopener noreferrer">Instagram</a>
     </p>
   </footer>
 
@@ -391,50 +613,87 @@
     <a href="reservation.html" class="book-btn">Réserver</a>
   </div>
 
+  <!-- Bannière cookies -->
+  <div class="cookie-banner" id="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookies" hidden>
+    <p>
+      Nous utilisons des cookies Google pour mesurer l'audience du site et
+      l'efficacité de nos annonces. Vous pouvez accepter ou refuser, et changer
+      d'avis à tout moment en bas de page.
+      <a href="https://business.safety.google/privacy/" target="_blank" rel="noopener noreferrer">Comment Google utilise les données</a>
+    </p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-refuse" id="cookie-refuse">Refuser</button>
+      <button type="button" class="cookie-accept" id="cookie-accept">Accepter</button>
+    </div>
+  </div>
+
   <script>
     document.addEventListener("DOMContentLoaded", function () {
+      /* Menu mobile */
       const navigation = document.querySelector(".site-nav");
       const menuButton = document.querySelector(".menu-toggle");
       const menuLinks = document.querySelectorAll(".nav-links a");
 
-      if (!navigation || !menuButton) {
-        return;
+      if (navigation && menuButton) {
+        function closeMenu() {
+          navigation.classList.remove("is-open");
+          menuButton.setAttribute("aria-expanded", "false");
+        }
+
+        menuButton.addEventListener("click", function () {
+          const isOpen = navigation.classList.toggle("is-open");
+          menuButton.setAttribute("aria-expanded", String(isOpen));
+        });
+
+        menuLinks.forEach(function (link) {
+          link.addEventListener("click", closeMenu);
+        });
+
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") {
+            closeMenu();
+            menuButton.focus();
+          }
+        });
+
+        document.addEventListener("click", function (event) {
+          if (navigation.classList.contains("is-open") && !navigation.contains(event.target)) {
+            closeMenu();
+          }
+        });
+
+        window.addEventListener("resize", function () {
+          if (window.innerWidth > 768) closeMenu();
+        });
       }
 
-      function closeMenu() {
-        navigation.classList.remove("is-open");
-        menuButton.setAttribute("aria-expanded", "false");
+      /* Cookies */
+      const banner = document.getElementById("cookie-banner");
+      let choice = null;
+      try { choice = localStorage.getItem("ap-consent"); } catch (e) {}
+
+      function saveChoice(value) {
+        try { localStorage.setItem("ap-consent", value); } catch (e) {}
+        const state = value === "granted" ? "granted" : "denied";
+        gtag("consent", "update", {
+          ad_storage: state,
+          ad_user_data: state,
+          ad_personalization: state,
+          analytics_storage: state
+        });
+        banner.hidden = true;
       }
 
-      menuButton.addEventListener("click", function () {
-        const isOpen = navigation.classList.toggle("is-open");
-        menuButton.setAttribute("aria-expanded", String(isOpen));
-      });
+      if (!choice) banner.hidden = false;
 
-      menuLinks.forEach(function (link) {
-        link.addEventListener("click", closeMenu);
+      document.getElementById("cookie-accept").addEventListener("click", function () {
+        saveChoice("granted");
       });
-
-      document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") {
-          closeMenu();
-          menuButton.focus();
-        }
+      document.getElementById("cookie-refuse").addEventListener("click", function () {
+        saveChoice("denied");
       });
-
-      document.addEventListener("click", function (event) {
-        if (
-          navigation.classList.contains("is-open") &&
-          !navigation.contains(event.target)
-        ) {
-          closeMenu();
-        }
-      });
-
-      window.addEventListener("resize", function () {
-        if (window.innerWidth > 768) {
-          closeMenu();
-        }
+      document.getElementById("cookie-settings").addEventListener("click", function () {
+        banner.hidden = false;
       });
     });
   </script>
