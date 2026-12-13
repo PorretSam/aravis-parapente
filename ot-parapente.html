@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prototype page OT – Vols biplace Aravis Parapente</title>
+<meta name="claude:search" content="Prototype de page de réservation pour un office de tourisme, qui affiche en temps réel les créneaux libres de vols en parapente biplace. On choisit une formule, une date et un créneau, on saisit ses coordonnées et on voit le récapitulatif avant paiement. Style montagne enneigé, bleu glacier et rouge.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8fb,#0e1622);--card:light-dark(#fff,#16202e);--ink:light-dark(#122033,#e8eef6);--mut:light-dark(#566579,#9fb0c4);--blue:#1d5fa8;--blue2:light-dark(#e3eefa,#1b2c44);--red:#d6453d;--line:light-dark(#d9e1ea,#2a3a50)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0}
+button,input,select{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.proto{background:var(--red);color:#fff;font-size:14px;padding:8px 16px;text-align:center}
+.top{background:var(--blue);color:#fff}
+.top .in{max-width:1100px;margin:auto;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.logo{border:2px dashed #ffffffaa;border-radius:8px;padding:6px 12px;font-size:14px}
+.top nav{display:flex;gap:16px;font-size:15px;opacity:.9;flex-wrap:wrap}
+.hero{background:linear-gradient(90deg,#0d2a4bdd 0%,#0d2a4b88 50%,#0d2a4b11 100%),url(image/parapente-hiver-beauregard.jpg) center 35%/cover;color:#fff;padding:clamp(48px,10vw,120px) 16px}
+.hero .in{max-width:1100px;margin:auto}
+.hero h1{font-size:clamp(32px,5vw,52px);max-width:14ch}
+.hero p{max-width:46ch;margin:14px 0 0;font-size:17px}
+</style>
+<div class="proto">Prototype proposé par Aravis Parapente à l'Office de Tourisme : charte, logo et paiement définitifs à fournir par l'OT</div>
+<header class="top"><div class="in"><span class="logo"><img src="logo-ot.png" alt="Office de Tourisme" style="height:40px;display:block" onerror="this.replaceWith('Logo de l\'Office de Tourisme')"></span><nav><span>Hébergements</span><span>Activités</span><span>Forfaits</span><span>Infos pratiques</span></nav></div></header>
+<section class="hero"><div class="in">
+ <h1>Baptême en parapente biplace</h1>
+ <p>Envolez-vous avec un moniteur diplômé d'Aravis Parapente au-dessus de La Clusaz. Disponibilités en temps réel, paiement sécurisé à l'Office de Tourisme.</p>
+</div></section>
+
+<style>
+main{max-width:1100px;margin:auto;padding:24px 16px 48px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.step{margin-bottom:22px}.step h2{font-size:21px;margin-bottom:10px}
+.step h2 span{color:var(--red)}
+.note{font-size:14px;color:var(--mut)}
+.formulas{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.pick{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px;text-align:left;cursor:pointer;min-height:44px}
+.pick b{display:block}
+.fm{padding:0;overflow:hidden}.fm img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;margin-bottom:8px}.fm b,.fm small{padding:0 12px}.fm b:last-child{padding-bottom:12px}.pick small{color:var(--mut)}
+.pick[aria-pressed=true]{border-color:var(--blue);background:var(--blue2)}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.days .pick{flex:none;width:78px;text-align:center;scroll-snap-align:start;padding:8px 4px}
+.days .pick:disabled{opacity:.4;cursor:not-allowed}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots .pick{width:96px;text-align:center;padding:8px}
+.slots .pick:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:4px}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+.today{margin:10px 0 4px;padding:10px 12px;border-left:4px solid var(--red);background:var(--blue2);border-radius:8px;font-weight:500}.today a{color:inherit;font-weight:700;white-space:nowrap}
+.status{font-size:14px;padding:8px 12px;border-radius:10px;background:var(--blue2);margin-bottom:16px}
+.status.demo{background:light-dark(#fdecea,#3a1f1f)}
+aside{position:sticky;top:16px}
+aside h2{font-size:21px;margin-bottom:12px}
+.sum div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.total{font-size:26px;font-family:"Red Hat Display";font-weight:800;margin:14px 0}
+.pay{width:100%;background:var(--red);color:#fff;border:0;border-radius:12px;padding:14px;font-weight:700;cursor:pointer;min-height:48px}
+.pay:disabled{opacity:.45;cursor:not-allowed}
+.err{color:var(--red);font-size:14px;min-height:1em}
+.done{display:none}.done pre{white-space:pre-wrap;font-size:13px;background:var(--blue2);padding:10px;border-radius:10px;overflow-x:auto}
+</style>
+<main>
+<div class="card">
+ <div id="status" class="status">Chargement des disponibilités…</div>
+ <div class="step"><h2><span>1.</span> Votre vol</h2><div id="formulas" class="formulas"></div></div>
+ <div class="step"><h2><span>2.</span> Date</h2><div id="days" class="days"></div><p class="today">Envie de voler aujourd'hui ? Appelez directement Aravis Parapente : Sam <a href="tel:+33688070472">06 88 07 04 72</a> · Julien <a href="tel:+33682958542">06 82 95 85 42</a></p><p id="dayNote" class="note"></p></div>
+ <div class="step"><h2><span>3.</span> Passagers et créneau</h2>
+  <div class="row"><div><label for="nb">Nombre de passagers</label><select id="nb"></select></div><div><label for="wt">Poids du plus lourd (kg)</label><input id="wt" type="number" min="20" max="140" inputmode="numeric"></div></div>
+  <p id="wtNote" class="err"></p>
+  <div id="slots" class="slots"></div><p id="slotNote" class="note"></p></div>
+ <div class="step"><h2><span>4.</span> Vos coordonnées</h2>
+  <div class="row"><div><label for="nm">Nom et prénom</label><input id="nm" autocomplete="name"></div><div><label for="ph">Téléphone</label><input id="ph" type="tel" autocomplete="tel"></div><div><label for="em">Email</label><input id="em" type="email" autocomplete="email"></div></div>
+  <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-weight:400"><input id="pv" type="checkbox" style="width:auto;min-height:0"> Option photo/vidéo du vol (+25 € par passager)</label>
+ </div>
+</div>
+<aside class="card">
+ <h2>Récapitulatif</h2>
+ <div id="sum" class="sum"></div>
+ <div id="total" class="total">0 €</div>
+ <p id="err" class="err"></p>
+ <button id="pay" class="pay" disabled>Payer à l'Office de Tourisme</button>
+ <p class="note">Annulation remboursée jusqu'à 7 jours avant. Vol annulé pour la météo : report ou remboursement.</p>
+ <div id="done" class="done"><h3 style="margin:14px 0 8px">Démo : ce qui se passerait</h3><ol class="note"><li>Le client paie sur la page de paiement de l'OT (Shopify ou Stripe).</li><li>Le paiement validé confirme le créneau dans Parabooking.</li><li>L'OT reverse la prestation moins sa commission.</li></ol><p class="note">Demande envoyée à l'API Parabooking (canal OT) :</p><pre id="payload"></pre></div>
+</aside>
+</main>
+<style>
+.team{background:var(--blue);color:#fff}
+.team .in{max-width:1100px;margin:auto;padding:40px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;align-items:center}
+.team img{width:100%;border-radius:14px;display:block;aspect-ratio:4/3;object-fit:cover}
+.team h2{font-size:clamp(26px,4vw,36px);margin-bottom:10px}
+.team p{margin:0 0 10px;opacity:.92}
+</style>
+<section class="team"><div class="in">
+ <img src="image/sam-julien.jpg" alt="Sam et Julien, moniteurs d'Aravis Parapente, sur le télésiège">
+ <div><h2>Vos moniteurs : Sam et Julien</h2><p>Sam Porret et Julien Wirtz vous emmènent en vol biplace au-dessus de La Clusaz et du massif des Aravis.</p><p>Option photo/vidéo pour garder un souvenir de votre vol.</p></div>
+ <img src="image/aravis-parapente-bapteme-giettaz-mont-blanc.jpg" alt="Parapente biplace face au Mont-Blanc">
+</div></section>
+
+<script>
+{
+const API = "https://api.parabooking.app/api/public/aravis";
+const DEMO_ONLY_SUBMIT = true; // prototype : n'envoie jamais de vraie demande
+const WINTER = [
+ {id:"beau",img:"parapente-hiver-beauregard.jpg",name:"Beauregard",desc:"Vol 40 min",price:70,dur:40},
+ {id:"loup",img:"hiver-cret-du-loup.jpg",name:"Loup",desc:"Vol 40 min",price:90,dur:40,from:"11:40"}];
+const SUMMER = [
+ {id:"dec",img:"parapente-cret-du-merle-aravis-parapente.jpg",name:"Découverte",desc:"Vol 20 min",price:65,dur:20,times:["09:25"]},
+ {id:"pla",img:"aravis-parapente.jpg",name:"Plaisir",desc:"Vol 40 min",price:90,dur:40,times:["10:05","11:10","12:10","13:10","14:25","15:30","16:30"]},
+ {id:"perf",img:"aravis-parapente-bapteme-sensation.jpg",name:"Performance",desc:"Vol 40 min",price:130,dur:40,times:["13:10","14:25","15:30","16:35"]},
+ {id:"pres",img:"prestige-balme.jpg",name:"Prestige",desc:"Vol 40 min",price:170,dur:40,times:["16:35"]}];
+const BASE = ["09:40","10:20","11:00","11:40","12:20","13:00","13:40","14:20","15:00","15:40","16:20"];
+const MAXW = 115, DAYS = 21;
+const $ = id => document.getElementById(id);
+const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const add = (d,n) => {const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const fmt = new Intl.DateTimeFormat("fr-FR",{weekday:"short",day:"numeric",month:"short"});
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function period(ds){const md=ds.slice(5),d=new Date(ds+"T00:00:00"),m=d.getMonth()+1,we=d.getDay()%6===0;
+ if(md>="12-20"||md<="04-15")return"hiver"; if(m===7||m===8)return"ete"; if((m===6||m===9)&&we)return"ete"; return"off"}
+const today = new Date(); today.setHours(0,0,0,0);
+// Règle OT : pas de réservation le jour même. Premier jour réservable = demain.
+// Pour fermer aussi la veille au soir, mettre une heure limite, ex. "18:00" (null = jusqu'à minuit).
+const OT_CUTOFF_VEILLE = null;
+const pastCutoff = OT_CUTOFF_VEILLE && new Date().toTimeString().slice(0,5) >= OT_CUTOFF_VEILLE;
+const FIRST = pastCutoff ? 2 : 1;
+const dates = Array.from({length:DAYS},(_,i)=>iso(add(today,i+FIRST)));
+const season = dates.some(d=>period(d)==="hiver") ? "hiver" : "ete";
+const FORMULAS = season==="hiver" ? WINTER : SUMMER;
+let st = {f:FORMULAS[0], day:null, time:null, avail:{}, demo:false};
+
+function candidates(f,ds){
+ const p=period(ds); if(p==="off"||(p==="hiver")!==(season==="hiver"))return[];
+ if(f.times)return f.times.map(t=>({t,need:[t]}));
+ if(f.rot)return f.rot.map(r=>({t:r[0],need:r}));
+ return BASE.filter(b=>!f.from||b>=f.from).map(b=>({t:b,need:[b]}));
+}
+function demoAvail(){const out={};dates.forEach((d,i)=>{const o={};BASE.concat(SUMMER.flatMap(s=>s.times)).forEach((t,j)=>{o[t]=((i*7+j*3)%5===0)?0:((i+j)%3)+1});out[d]=o});return out}
+async function load(){
+ const res = {}; let ok=true;
+ try{const r=await fetch(`${API}/slots?from=${dates[0]}&to=${dates[DAYS-1]}&duration=${st.f.dur}`); if(!r.ok)throw 0; Object.assign(res,await r.json())}
+ catch(e){ok=false}
+ st.demo=!ok; st.avail= ok?res:demoAvail();
+ const s=$("status"); s.className="status"+(ok?"":" demo");
+ s.textContent= ok ? "Disponibilités en direct depuis le planning d'Aravis Parapente." : "Aperçu : l'API Parabooking n'est pas joignable d'ici, les créneaux affichés sont fictifs (données de démonstration). Hébergée sur le site de l'OT, la page affichera les vrais créneaux.";
+ renderDays();
+}
+function free(ds,need){const a=st.avail[ds]||{};return Math.min(...need.map(t=>a[t]??0))}
+function nbPax(){return +$("nb").value||1}
+function renderFormulas(){
+ $("formulas").innerHTML=FORMULAS.map(f=>`<button class="pick fm" data-f="${f.id}" aria-pressed="${f===st.f}"><img src="image/${f.img}" alt="" loading="lazy"><b>${f.name}</b><small>${f.desc}</small><br><b>${f.price} €</b></button>`).join("");
+}
+function renderDays(){
+ $("days").innerHTML=dates.map(ds=>{const c=candidates(st.f,ds);const n=c.filter(x=>free(ds,x.need)>=nbPax()).length;
+  return `<button class="pick" data-d="${ds}" aria-pressed="${ds===st.day}" ${n?"":"disabled"}><b>${fmt.format(new Date(ds+"T00:00:00"))}</b><small>${n?n+" créneau"+(n>1?"x":""):(c.length?"complet":"sur demande")}</small></button>`}).join("");
+ if(!st.day){const first=$("days").querySelector("button:not(:disabled)"); if(first){st.day=first.dataset.d; first.setAttribute("aria-pressed","true")}}
+ $("dayNote").textContent= "Réservation en ligne jusqu'à la veille du vol. " + (season==="hiver" ? "Hors vacances (avant le 20 décembre), vols sur demande auprès de l'Office de Tourisme." : "Jours de semaine de juin et septembre : vols sur demande.");
+ renderSlots();
+}
+function renderSlots(){
+ const ds=st.day; if(!ds){$("slots").innerHTML="";$("slotNote").textContent="Aucune date disponible pour cette formule.";return renderSum()}
+ const c=candidates(st.f,ds);
+ $("slots").innerHTML=c.map(x=>{const n=free(ds,x.need);const ok=n>=nbPax();
+  if(!ok&&st.time===x.t)st.time=null;
+  return `<button class="pick" data-t="${x.t}" aria-pressed="${x.t===st.time}" ${ok?"":"disabled"}><b>${x.t.replace(":","h")}</b><small>${ok?n+" pl.":"complet"}</small></button>`}).join("");
+ $("slotNote").textContent="Le nombre de places tient compte des moniteurs disponibles à cet horaire.";
+ renderSum();
+}
+function renderSum(){
+ const n=nbPax(), pv=$("pv").checked&&!st.f.video, total=n*(st.f.price+(pv?25:0));
+ const rows=[["Vol",st.f.name+" · "+st.f.price+" €"],["Date",st.day?fmt.format(new Date(st.day+"T00:00:00")):"–"],["Créneau",st.time?st.time.replace(":","h"):"–"],["Passagers",n],["Photo/vidéo",st.f.video?"incluse":(pv?"oui":"non")]];
+ $("sum").innerHTML=rows.map(r=>`<div><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join("");
+ $("total").textContent=total+" €";
+ const w=parseFloat($("wt").value);
+ $("wtNote").textContent= w>MAXW ? `Au-delà de ${MAXW} kg, le vol n'est pas possible pour des raisons de sécurité. Contactez l'Office de Tourisme.` : "";
+ $("pay").disabled=!(st.day&&st.time&&$("nm").value.trim()&&$("ph").value.trim()&&w>0&&w<=MAXW);
+}
+$("nb").innerHTML=[1,2,3,4].map(n=>`<option>${n}</option>`).join("");
+renderFormulas();
+$("formulas").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.f=FORMULAS.find(f=>f.id===b.dataset.f);st.time=null;st.day=null;renderFormulas();load()});
+$("days").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;st.day=b.dataset.d;st.time=null;$("days").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderSlots()});
+$("slots").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;st.time=b.dataset.t;renderSlots()});
+$("nb").addEventListener("change",()=>{st.time=null;renderDays()});
+["wt","nm","ph","em","pv"].forEach(id=>$(id).addEventListener("input",renderSum));
+$("pv").addEventListener("change",renderSum);
+$("pay").addEventListener("click",async()=>{
+ const payload={channel:"ot",name:"OT - "+$("nm").value.trim(),phone:$("ph").value.trim(),email:$("em").value.trim()||undefined,nb_passengers:nbPax(),weight_info:$("wt").value,flight_type:st.f.name+" - "+st.f.price+" €",requested_date:st.day,requested_time:st.time,notes:$("pv").checked&&!st.f.video?"Option photo/vidéo":undefined,payment:"à encaisser par l'OT"};
+ $("err").textContent="";
+ if(!DEMO_ONLY_SUBMIT&&!st.demo){
+  try{const r=await fetch(`${API}/request`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});if(!r.ok)throw 0}
+  catch(e){$("err").textContent="Envoi impossible, réessayez ou contactez l'Office de Tourisme.";return}
+ }
+ $("payload").textContent=JSON.stringify(payload,null,2);
+ $("done").style.display="block";
+});
+load();
+}
+</script>
+</body>
+</html>
